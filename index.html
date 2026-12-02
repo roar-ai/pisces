@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <meta name="title" content="PISCES: Annotation-free Text-to-Video Post-Training via Optimal Transport-Aligned Rewards">
-  <meta name="description" content="PISCES is an annotation-free text-to-video post-training method with dual optimal-transport-aligned quality and semantic rewards.">
-  <meta name="keywords" content="text-to-video, video generation, optimal transport, reward modeling, post-training, InternVideo2, HunyuanVideo, ICML 2026">
+  <title>PISCES: Annotation-free Text-to-Video Post-Training via Optimal Transport-Aligned Rewards (ICML 2026)</title>
+  <meta name="description" content="PISCES post-trains text-to-video models without human preference labels. Optimal transport aligns text and video embeddings at the distribution and token level, giving better quality and semantic rewards. ICML 2026.">
+  <meta name="keywords" content="text-to-video, video generation, optimal transport, reward modeling, post-training, annotation-free, InternVideo2, HunyuanVideo, VideoCrafter2, GRPO, ICML 2026">
   <meta name="author" content="Minh-Quan Le, Gaurav Mittal, Cheng Zhao, David Gu, Dimitris Samaras, Mei Chen">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#F3F5F8">
+  <link rel="canonical" href="https://roar-ai.github.io/pisces/">
 
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PISCES Project Page">
+  <meta property="og:site_name" content="PISCES">
   <meta property="og:title" content="PISCES: Annotation-free Text-to-Video Post-Training via Optimal Transport-Aligned Rewards">
-  <meta property="og:description" content="Dual optimal-transport-aligned rewards for scalable, annotation-free text-to-video post-training.">
+  <meta property="og:description" content="Optimal transport turns a frozen video–language model into a reliable reward. No human preference labels. ICML 2026.">
   <meta property="og:url" content="https://roar-ai.github.io/pisces/">
   <meta property="og:image" content="https://roar-ai.github.io/pisces/static/images/social_preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="PISCES text-to-video post-training teaser">
-
+  <meta property="og:video" content="https://roar-ai.github.io/pisces/static/videos/method/pisces_method.mp4">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PISCES: Annotation-free Text-to-Video Post-Training">
-  <meta name="twitter:description" content="Dual optimal-transport-aligned quality and semantic rewards for text-to-video generation.">
+  <meta name="twitter:description" content="Optimal transport-aligned quality and semantic rewards for text-to-video generation. ICML 2026.">
   <meta name="twitter:image" content="https://roar-ai.github.io/pisces/static/images/social_preview.jpg">
 
   <meta name="citation_title" content="PISCES: Annotation-free Text-to-Video Post-Training via Optimal Transport-Aligned Rewards">
@@ -34,33 +35,17 @@
   <meta name="citation_author" content="Chen, Mei">
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_conference_title" content="Forty-third International Conference on Machine Learning">
+  <meta name="citation_arxiv_id" content="2602.01624">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2602.01624">
 
-  <meta name="theme-color" content="#0f766e">
-  <title>PISCES | ICML 2026</title>
-
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="shortcut icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/index.js"></script>
-  <script>
-    window.MathJax = {
-      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
-      svg: {fontCache: 'global'}
-    };
-  </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="icon" type="image/png" sizes="64x64" href="static/images/favicon.png">
+  <link rel="icon" href="static/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+  <link rel="preload" href="static/fonts/bricolage-grotesque-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/fonts/source-serif-4-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/pisces.css">
+  <link rel="stylesheet" href="static/katex/katex.min.css">
+  <script defer src="static/js/pisces.js"></script>
 
   <script type="application/ld+json">
   {
@@ -69,16 +54,17 @@
     "headline": "PISCES: Annotation-free Text-to-Video Post-Training via Optimal Transport-Aligned Rewards",
     "description": "An annotation-free text-to-video post-training algorithm with dual optimal-transport-aligned rewards.",
     "author": [
-      {"@type": "Person", "name": "Minh-Quan Le"},
+      {"@type": "Person", "name": "Minh-Quan Le", "url": "https://minhquanlecs.github.io/"},
       {"@type": "Person", "name": "Gaurav Mittal"},
-      {"@type": "Person", "name": "Cheng Zhao", "sameAs": "https://scholar.google.com/citations?user=EAC-8m0AAAAJ&hl=en"},
-      {"@type": "Person", "name": "David Gu", "sameAs": "https://scholar.google.com/citations?user=Y063_CIAAAAJ&hl=en"},
-      {"@type": "Person", "name": "Dimitris Samaras", "sameAs": "https://scholar.google.com/citations?hl=en&user=BxbKTYkAAAAJ"},
-      {"@type": "Person", "name": "Mei Chen", "sameAs": "https://scholar.google.com/citations?user=DjfReA4AAAAJ&hl=en"}
+      {"@type": "Person", "name": "Cheng Zhao"},
+      {"@type": "Person", "name": "David Gu"},
+      {"@type": "Person", "name": "Dimitris Samaras"},
+      {"@type": "Person", "name": "Mei Chen"}
     ],
     "datePublished": "2026",
     "publisher": {"@type": "Organization", "name": "ICML"},
     "url": "https://roar-ai.github.io/pisces/",
+    "sameAs": ["https://arxiv.org/abs/2602.01624", "https://openreview.net/forum?id=wSfc8mDEjM"],
     "image": "https://roar-ai.github.io/pisces/static/images/social_preview.jpg",
     "keywords": ["text-to-video", "optimal transport", "reward modeling", "post-training"],
     "isAccessibleForFree": true
@@ -87,368 +73,390 @@
 </head>
 
 <body>
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
+<a class="skip" href="#main">Skip to content</a>
 
-  <div class="more-works-container">
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View more related work">
-      <i class="fas fa-flask"></i>
-      More Works
-      <i class="fas fa-chevron-down dropdown-arrow"></i>
-    </button>
-    <div class="more-works-dropdown" id="moreWorksDropdown">
-      <div class="dropdown-header">
-        <h4>More Works from Our Team</h4>
-        <button class="close-btn" onclick="toggleMoreWorks()" aria-label="Close related works">
-          <i class="fas fa-times"></i>
-        </button>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="PISCES, back to top"><img src="static/images/pisces_icon.png" alt="" width="30" height="30">PISCES</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#idea">Idea</a>
+      <a href="#results">Results</a>
+      <a href="#compare">Videos</a>
+      <a href="#method">Method</a>
+      <a href="#ablations">Ablations</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn small ghost" href="https://arxiv.org/abs/2602.01624" target="_blank" rel="noopener" aria-label="Paper on arXiv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg><span>Paper</span></a>
+      <a class="btn small" href="https://github.com/roar-ai/pisces" target="_blank" rel="noopener" aria-label="Code on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><span>Code</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="venue">ICML 2026</span>
+    <h1>
+      <span class="wordmark"><img src="static/images/pisces_icon.png" alt="" width="118" height="118">PISCES</span>
+      <span class="hero-title">Annotation-free text-to-video post-training via optimal transport-aligned rewards</span>
+    </h1>
+
+    <p class="authors">
+      <span><a href="https://minhquanlecs.github.io/" target="_blank" rel="noopener">Minh-Quan Le</a><sup>*1,2</sup></span><span><a href="https://scholar.google.com/citations?user=m-tCelQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Gaurav Mittal</a><sup>*1</sup></span><span><a href="https://scholar.google.com/citations?user=EAC-8m0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Cheng Zhao</a><sup>1</sup></span><span><a href="https://scholar.google.com/citations?user=Y063_CIAAAAJ&amp;hl=en" target="_blank" rel="noopener">David Gu</a><sup>2</sup></span><span><a href="https://scholar.google.com/citations?hl=en&amp;user=BxbKTYkAAAAJ" target="_blank" rel="noopener">Dimitris Samaras</a><sup>2</sup></span><span><a href="https://scholar.google.com/citations?user=DjfReA4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Mei Chen</a><sup>1</sup></span>
+    </p>
+    <p class="affils"><span><sup>1</sup>Microsoft</span><span><sup>2</sup>Stony Brook University</span><span><sup>*</sup>Equal contribution</span></p>
+
+    <div class="links">
+      <a class="btn" href="https://openreview.net/forum?id=wSfc8mDEjM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg>Paper</a>
+      <a class="btn ghost" href="https://arxiv.org/abs/2602.01624" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>arXiv</a>
+      <a class="btn ghost" href="https://www.alphaxiv.org/abs/2602.01624" target="_blank" rel="noopener"><img src="static/images/alphaxiv_logo.png" alt="" width="18" height="18">alphaXiv</a>
+      <a class="btn ghost" href="https://github.com/roar-ai/pisces" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Code</a>
+      <a class="btn ghost" href="#cite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7h4v4H7zM13 7h4v4h-4z"/><path d="M9 11c0 3-1 5-3 6M15 11c0 3-1 5-3 6"/></svg>BibTeX</a>
+    </div>
+
+    <figure class="film">
+      <div class="film-frame">
+        <video id="film" muted loop playsinline preload="auto" poster="static/images/method_poster.jpg" aria-describedby="film-cap">
+          <source src="static/videos/method/pisces_method.mp4" type="video/mp4">
+        </video>
       </div>
-      <div class="works-list">
-        <a href="https://cvlab-stonybrook.github.io/NewtonRewards/" class="work-item" target="_blank" rel="noopener">
-          <div class="work-info">
-            <h5>NewtonRewards</h5>
-            <p>Post-training Newton's laws with verifiable rewards.</p>
-            <span class="work-venue">2025</span>
+      <figcaption class="film-bar">
+        <span id="film-cap">PISCES in 30 seconds: from a prompt, to a noisy reward, to optimal transport, to a better generator. All frames are real model outputs from HunyuanVideo and VideoCrafter2.</span>
+        <span class="actions">
+          <button class="btn small ghost" id="film-toggle" type="button" aria-pressed="false">Pause</button>
+          <button class="btn small ghost" id="film-fs" type="button">Full screen</button>
+          <a class="btn small ghost" href="static/videos/method/pisces_method.mp4" download>Download MP4</a>
+        </span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ IDEA ============ -->
+<section class="block alt" id="idea">
+  <div class="wrap idea-grid">
+    <div class="prose">
+      <p class="kicker">The idea</p>
+      <h2>Score the video where text and video actually meet</h2>
+      <p>Post-training a text-to-video model needs a reward. One route trains a reward model on large sets of human preference labels, which is slow and expensive to collect. The cheaper route reuses a frozen video–language model and scores how close the prompt and the generated clip are in its embedding space.</p>
+      <p>That cheaper score has a geometric problem. In a pre-trained video–language model, <span class="t-blue"><span class="swatch sw-blue"></span>text embeddings</span> and <span class="t-orange"><span class="swatch sw-orange"></span>real-video embeddings</span> occupy different regions, so their similarity is a blurry, misaligned signal to optimize against.</p>
+      <p><strong>PISCES keeps the annotation-free recipe and fixes the geometry.</strong> Optimal transport moves <span class="t-green"><span class="swatch sw-green"></span>text into the real-video distribution</span> before anything is scored: once for the whole prompt (a quality reward), and once per phrase against video patches (a semantic reward).</p>
+      <p>Try it: switch between the raw embeddings and the OT-aligned ones, then click any text point to see which video it now lands next to.</p>
+    </div>
+
+    <div class="playground" id="playground">
+      <div class="pg-head">
+        <div class="seg" role="group" aria-label="Embedding view">
+          <button type="button" data-ot="0" aria-pressed="true">Raw embeddings</button>
+          <button type="button" data-ot="1" aria-pressed="false">After OT map T*</button>
+        </div>
+        <span class="pg-note">Toy 2-D illustration</span>
+      </div>
+      <canvas id="pg-canvas" width="880" height="660" role="img" aria-label="Two point clouds. Blue text embeddings sit far from orange video embeddings. After applying the OT map, the text points move onto the video distribution and turn green."></canvas>
+      <p class="pg-readout" id="pg-readout" aria-live="polite">Mean distance from each text point to its nearest real video: <strong>far</strong>. Click a blue point to inspect it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="block" id="results">
+  <div class="wrap">
+    <p class="kicker">Results</p>
+    <h2>Higher VBench scores than every reward post-training baseline</h2>
+    <p class="lede">On both a short-video model (VideoCrafter2) and a long-video model (HunyuanVideo), PISCES beats methods trained on human preference data, and annotation-free methods that score raw embeddings. The largest gains are in semantic alignment.</p>
+
+    <div class="results-grid">
+      <div class="chart-card" id="chart-card">
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Base model" id="ctl-model">
+            <button type="button" data-v="hv" aria-pressed="true">HunyuanVideo</button>
+            <button type="button" data-v="vc2" aria-pressed="false">VideoCrafter2</button>
           </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <a href="https://roar-ai.github.io/hummingbird/" class="work-item" target="_blank" rel="noopener">
-          <div class="work-info">
-            <h5>Hummingbird</h5>
-            <p>High-fidelity image generation via multimodal context alignment.</p>
-            <span class="work-venue">ICLR 2025</span>
+          <div class="seg" role="group" aria-label="VBench score" id="ctl-metric">
+            <button type="button" data-v="total" aria-pressed="true">Total</button>
+            <button type="button" data-v="quality" aria-pressed="false">Quality</button>
+            <button type="button" data-v="semantic" aria-pressed="false">Semantic</button>
           </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
+        </div>
+        <p class="chart-title" id="chart-title">VBench Total, HunyuanVideo</p>
+        <p class="chart-sub">Higher is better. Dashed line: the base model before post-training.</p>
+        <svg id="dotplot" viewBox="0 0 720 360" role="img" aria-labelledby="chart-title"></svg>
+        <div class="tip" id="tip" role="status"></div>
+        <p class="chart-foot">PISCES shown with GRPO; with direct backpropagation it scores 82.51 (VideoCrafter2) and 85.05 (HunyuanVideo) Total. T2V-Turbo-v2 reproduced without motion guidance. VCM (73.97 / 81.77 Total) is in the table but left off the plot to keep the scale readable.</p>
+        <details class="table-view">
+          <summary>Show as a table</summary>
+          <div class="table-scroll">
+          <table class="data">
+            <caption>VBench, reward-based post-training (Table 1 in the paper)</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">VC2 Total</th><th scope="col">VC2 Quality</th><th scope="col">VC2 Semantic</th><th scope="col">HV Total</th><th scope="col">HV Quality</th><th scope="col">HV Semantic</th></tr></thead>
+            <tbody>
+              <tr class="ref"><td>Base model</td><td>80.44</td><td>82.20</td><td>73.42</td><td>83.24</td><td>85.09</td><td>75.82</td></tr>
+              <tr><td>VCM</td><td>73.97</td><td>78.54</td><td>55.66</td><td>81.77</td><td>84.60</td><td>70.49</td></tr>
+              <tr><td>T2V-Turbo</td><td>81.01</td><td>82.57</td><td>74.76</td><td>83.86</td><td>85.57</td><td>77.00</td></tr>
+              <tr><td>T2V-Turbo-v2</td><td>81.87</td><td>83.26</td><td>76.30</td><td>84.25</td><td>85.93</td><td>77.52</td></tr>
+              <tr><td>VideoReward-DPO</td><td>80.75</td><td>82.11</td><td>75.29</td><td>83.54</td><td>85.02</td><td>77.63</td></tr>
+              <tr><td>VideoDPO</td><td>81.93</td><td>83.07</td><td>77.38</td><td>84.13</td><td>85.71</td><td>77.83</td></tr>
+              <tr><td>UnifiedReward</td><td>81.43</td><td>83.26</td><td>74.12</td><td>83.80</td><td>85.46</td><td>77.15</td></tr>
+              <tr class="ours"><td>PISCES</td><td>82.75</td><td>84.05</td><td>77.54</td><td>85.45</td><td>86.73</td><td>80.33</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </details>
+      </div>
+
+      <div>
+        <ul class="deltas" id="deltas" aria-live="polite"></ul>
+        <p class="note"><strong class="sans">People agree.</strong> In a study with 85 participants over 400 prompts, raters preferred PISCES over HunyuanVideo, T2V-Turbo-v2 and VideoReward-DPO on text alignment, visual quality and motion quality (Fleiss’ κ = 0.72).</p>
+        <p class="note"><strong class="sans">Strong in absolute terms, too.</strong> PISCES on HunyuanVideo reaches 85.45 VBench Total, against 82.32 for Gen-3, 81.85 for Kling and 80.69 for Pika-1.0 (VBench scores as listed in the paper).</p>
       </div>
     </div>
   </div>
+</section>
 
-  <main id="main-content">
-    <section class="hero publication-header">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column has-text-centered">
-              <div class="venue-pill">ICML 2026</div>
-              <h1 class="title is-1 publication-title">
-                <span class="pisces-wordmark">PISCES</span>: Annotation-free Text-to-Video Post-Training via Optimal Transport-Aligned Rewards
-              </h1>
+<!-- ============ VIDEOS ============ -->
+<section class="block alt" id="compare">
+  <div class="wrap">
+    <p class="kicker">Videos</p>
+    <h2>Same prompt, five post-training recipes</h2>
+    <p class="lede">HunyuanVideo at 720p on six MovieGenBench prompts. Drag the divider to compare any two recipes on the same clip, or show all five at once.</p>
 
-              <div class="is-size-5 publication-authors">
-                <span class="author-block"><a href="https://minhquanlecs.github.io/" target="_blank" rel="noopener">Minh-Quan Le</a><sup>*1,2</sup>,</span>
-                <span class="author-block"><a href="https://scholar.google.com/citations?user=m-tCelQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Gaurav Mittal</a><sup>*1</sup>,</span>
-                <span class="author-block"><a href="https://scholar.google.com/citations?user=EAC-8m0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Cheng Zhao</a><sup>1</sup>,</span>
-                <span class="author-block"><a href="https://scholar.google.com/citations?user=Y063_CIAAAAJ&amp;hl=en" target="_blank" rel="noopener">David Gu</a><sup>2</sup>,</span>
-                <span class="author-block"><a href="https://scholar.google.com/citations?hl=en&amp;user=BxbKTYkAAAAJ" target="_blank" rel="noopener">Dimitris Samaras</a><sup>2</sup>,</span>
-                <span class="author-block"><a href="https://scholar.google.com/citations?user=DjfReA4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Mei Chen</a><sup>1</sup></span>
-              </div>
+    <div class="cmp" id="cmp">
+      <div class="prompt-picker" id="prompt-picker" role="group" aria-label="Prompt"></div>
 
-              <div class="is-size-5 publication-authors affiliation-block">
-                <span><sup>1</sup>Microsoft</span>
-                <span><sup>2</sup>Stony Brook University</span>
-                <span class="eql-cntrb"><sup>*</sup>Equal contribution</span>
-              </div>
-
-              <div class="publication-links">
-                <span class="link-block">
-                  <a href="https://openreview.net/forum?id=wSfc8mDEjM" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-file-alt"></i></span>
-                    <span>Paper</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://www.alphaxiv.org/abs/2602.01624"
-                     target="_blank"
-                     rel="noopener noreferrer"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <img
-                        src="static/images/alphaxiv_logo.png"
-                        alt="alphaXiv"
-                        style="width: 18px; height: 18px; object-fit: contain;">
-                    </span>
-                    <span>alphaXiv</span>
-                  </a>
-                </span>                    
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2602.01624" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://github.com/roar-ai/pisces" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fab fa-github"></i></span>
-                    <span>Code</span>
-                  </a>
-                </span>
-              </div>
-            </div>
+      <div class="cmp-bar">
+        <div class="pickers">
+          <label for="sel-l" class="sr-only">Left video</label>
+          <select class="m" id="sel-l"></select>
+          <span aria-hidden="true">vs</span>
+          <label for="sel-r" class="sr-only">Right video</label>
+          <select class="m" id="sel-r"></select>
+        </div>
+        <div class="pickers">
+          <div class="seg" role="group" aria-label="Layout" id="ctl-layout">
+            <button type="button" data-v="wipe" aria-pressed="true">Side by side</button>
+            <button type="button" data-v="grid" aria-pressed="false">All five</button>
           </div>
+          <button class="btn small ghost" type="button" id="cmp-play" aria-pressed="false">Pause</button>
         </div>
       </div>
-    </section>
 
-    <section class="hero teaser-video-section">
-      <div class="container is-widescreen">
-        <div class="hero-body">
-          <video class="teaser-main-video" autoplay controls muted loop playsinline preload="metadata" poster="static/images/social_preview.jpg">
-            <source src="static/videos/teaser.mp4" type="video/mp4">
-          </video>
+      <div class="stage" id="stage">
+        <video class="left" muted loop playsinline preload="none"></video>
+        <video class="right" muted loop playsinline preload="none"></video>
+        <span class="tag l" id="tag-l"></span><span class="tag r" id="tag-r"></span>
+        <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <span class="knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15233F" stroke-width="2" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
         </div>
+        <span class="hint">Drag to compare</span>
       </div>
-    </section>
+      <div class="grid5" id="grid5"></div>
 
-    <section class="section teaser-image-section">
-      <div class="container is-max-desktop">
-        <figure class="publication-banner">
-          <img src="static/images/teaser.jpg" alt="PISCES qualitative teaser comparing baseline and OT-aligned post-training" loading="eager">
+      <p class="prompt-text" id="prompt-text"></p>
+      <p class="legend-line" id="legend-line"></p>
+    </div>
+
+    <div class="vs-pub">
+      <h3>Against published baselines</h3>
+      <p class="prose">The same Tokyo prompt from HunyuanVideo, VideoReward-DPO (trained on human preference labels), T2V-Turbo-v2 (annotation-free, raw embeddings), and PISCES with GRPO and with direct backpropagation.</p>
+      <div class="film-frame pub-film" style="aspect-ratio:1600/760">
+        <video id="pub-film" muted loop playsinline preload="none" poster="static/images/baselines_tokyo_poster.jpg" aria-label="Five-way comparison on the Tokyo street prompt: HunyuanVideo, VideoReward-DPO, T2V-Turbo-v2, PISCES-GRPO and PISCES-direct.">
+          <source src="static/videos/baselines_tokyo.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="strips">
+        <figure class="strip">
+          <figcaption><span class="model">VideoCrafter2</span> <span class="t-blue">“A bear and a zebra”</span></figcaption>
+          <div class="strip-row"><span class="who">T2V-Turbo-v2</span><img src="static/images/compare/bear_base.jpg" alt="T2V-Turbo-v2 frames: a single animal that blends a bear and a zebra, with a small striped cub." loading="lazy" width="1674" height="233"></div>
+          <div class="strip-row ours"><span class="who">PISCES</span><img src="static/images/compare/bear_pisces.jpg" alt="PISCES frames: a brown bear and a zebra standing side by side as two separate animals." loading="lazy" width="1674" height="232"></div>
+          <p class="strip-note">The baseline fuses the two animals into one striped bear. PISCES keeps two distinct subjects.</p>
         </figure>
-        <p class="figure-caption">
-          <span class="pisces-wordmark">PISCES</span> aligns annotation-free reward supervision with the real-video distribution at both global and token levels, improving visual quality, temporal coherence, and prompt fidelity.
-        </p>
-      </div>
-    </section>
-
-    <section class="section hero is-light">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">Abstract</h2>
-            <div class="content has-text-justified">
-              <p>
-                Text-to-video (T2V) generation aims to synthesize videos with high visual quality and temporal consistency that are semantically aligned with input text. Reward-based post-training has emerged as a promising direction to improve the quality and semantic alignment of generated videos. However, recent methods either rely on large-scale human preference annotations or operate on misaligned embeddings from pre-trained vision-language models, leading to limited scalability or suboptimal supervision.
-              </p>
-              <p>
-                We present <span class="pisces-wordmark">PISCES</span>, an annotation-free post-training algorithm that addresses these limitations via a novel Dual Optimal Transport (OT)-aligned Rewards module. To align reward signals with human judgment, <span class="pisces-wordmark">PISCES</span> uses OT to bridge text and video embeddings at both distributional and discrete token levels, enabling reward supervision to fulfill two objectives: (i) a Distributional OT-aligned Quality Reward that captures overall visual quality and temporal coherence; and (ii) a Discrete Token-level OT-aligned Semantic Reward that enforces semantic, spatio-temporal correspondence between text and video tokens.
-              </p>
-              <p>
-                To our knowledge, <span class="pisces-wordmark">PISCES</span> is the first to improve annotation-free reward supervision in generative post-training through the lens of OT. Experiments on both short- and long-video generation show that <span class="pisces-wordmark">PISCES</span> outperforms both annotation-based and annotation-free methods on VBench across Quality and Semantic scores, with human preference studies further validating its effectiveness. We show that the Dual OT-aligned Rewards module is compatible with multiple optimization paradigms, including direct backpropagation and reinforcement learning fine-tuning.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section method-section">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Method</h2>
-        <figure class="publication-banner">
-          <img src="static/images/method.jpg" alt="PISCES dual optimal transport aligned rewards framework" loading="lazy">
+        <figure class="strip">
+          <figcaption><span class="model">HunyuanVideo</span> <span class="t-blue">“…deep in thought… he wears a brown beret and glasses… a subtle closed-mouth smile…”</span></figcaption>
+          <div class="strip-row"><span class="who">T2V-Turbo-v2</span><img src="static/images/compare/man_base.jpg" alt="T2V-Turbo-v2 frames: a bald man without a beret or glasses in a busy café." loading="lazy" width="1674" height="233"></div>
+          <div class="strip-row ours"><span class="who">PISCES</span><img src="static/images/compare/man_pisces.jpg" alt="PISCES frames: a bearded man in a brown beret and glasses with a slight smile, Paris street behind him." loading="lazy" width="1674" height="234"></div>
+          <p class="strip-note">The baseline drops the beret and glasses. PISCES renders each attribute named in the prompt.</p>
         </figure>
-        <div class="content has-text-justified method-description">
-          <p>
-            <strong><span class="pisces-wordmark">PISCES</span> T2V Post-Training.</strong>
-            We introduce a Dual OT-aligned Rewards module: (i) a distributional OT map $\mathbf{T}^{\star}$ for Quality Reward via <code>[CLS]</code> representation similarity, and (ii) a discrete OT plan $\mathbf{P}^{\star}$ with spatio-temporal constraints for Semantic Reward via a Video-Text Matching (VTM) classifier. The rewards module provides supervision for fine-tuning the T2V denoiser and is applicable with direct backpropagation and RL fine-tuning (GRPO).
-          </p>
-        </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="section hero is-light qualitative-intro">
-      <div class="container is-max-desktop has-text-centered">
-        <h2 class="title is-3">Qualitative Results</h2>
-        <p class="subtitle">
-          HunyuanVideo generations at 720p. Each carousel uses the same six MovieGenBench prompts for direct comparison. Unless noted otherwise, videos use 50 sampling steps.
-        </p>
-        <div class="method-legend">
-          <span class="legend-chip"><strong>Pre-trained:</strong> HunyuanVideo · 50 sampling steps</span>
-          <span class="legend-chip is-pisces"><strong>PISCES:</strong> OT + quality + semantic + LoRA · 50 sampling steps</span>
-          <span class="legend-chip is-pisces"><strong>PISCES + CD:</strong> consistency distillation · 25 sampling steps</span>
-          <span class="legend-chip"><strong>No OT:</strong> quality + semantic + LoRA · 50 sampling steps</span>
-          <span class="legend-chip"><strong>T2V-Turbo:</strong> quality + LoRA · 50 sampling steps</span>
+<!-- ============ METHOD ============ -->
+<section class="block" id="method">
+  <div class="wrap">
+    <p class="kicker">Method</p>
+    <h2>Two rewards, two kinds of optimal transport</h2>
+    <p class="lede">Both rewards are computed with a frozen InternVideo2 and plug into any reward-driven post-training loop: direct backpropagation through the VAE decoder, or GRPO. They are used only during training and add nothing to inference.</p>
+
+    <div class="two-up">
+      <article class="mcard">
+        <h3>Quality reward: distributional OT</h3>
+        <p class="tagline">Does the clip look like a real video for this prompt?</p>
+        <p>A neural OT map <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">⋆</span></span></span></span></span></span></span></span></span></span></span> is learned once, offline, between the distribution of global text embeddings and the distribution of real-video embeddings. It moves text into the video distribution while preserving how prompts relate to each other.</p>
+        <div class="eq">
+          <span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7387em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7387em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">⋆</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.9919em;vertical-align:-1.1419em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.1612em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="mrel mtight">:</span><span class="mspace mtight" style="margin-right:0.3253em;"></span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:-0.1389em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">#</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2901em;"><span></span></span></span></span></span></span><span class="mord mtight"><span class="mord mathnormal mtight">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2963em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">text</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mrel mtight">=</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0637em;">ν</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:-0.0637em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">video</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1512em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop"><span class="mord mathrm" style="margin-right:0.0139em;">arg</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1419em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathbb">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">∼</span><span class="mord mtight"><span class="mord mathnormal mtight">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2963em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">text</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">[</span></span><span class="mord mathnormal">c</span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mord"><span class="delimsizing size1">)</span></span><span class="mord"><span class="delimsizing size1">]</span></span></span></span></span></span>
+          <span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">quality</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2491em;vertical-align:-0.35em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7387em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">⋆</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8436em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord textsf mtight">CLS</span></span></span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">text</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord textsf mtight">CLS</span></span></span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">video</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">)</span></span></span></span></span></span>
+          <span class="eq-cap">Map and potential are three-layer MLPs (512→1024→1024→512), trained on WebVid10M.</span>
         </div>
+        <ul class="facts">
+          <li>Prompt structure kept, Spearman (vs. L2 map) <b>0.90 vs. 0.49</b></li>
+          <li>Cross-modal mutual k-NN (vs. contrastive) <b>0.260 vs. 0.214</b></li>
+          <li>One-time training cost <b>about 24 A100-hours</b></li>
+        </ul>
+      </article>
+
+      <article class="mcard">
+        <h3>Semantic reward: token-level partial OT</h3>
+        <p class="tagline">Is every phrase in the prompt where it should be, when it should be?</p>
+        <p>Inside InternVideo2’s cross-attention, a partial OT plan <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">⋆</span></span></span></span></span></span></span></span></span></span></span> matches each prompt token to video patches. Its cost adds spatial and temporal terms to semantic distance, so “a smile at the end” is pulled toward the mouth in late frames. The plan is fused with attention, and the video–text matching head gives the reward.</p>
+        <div class="eq">
+          <span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mop">cos</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">∣</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">∥</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">∥</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>
+          <span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9202em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.6023em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">~</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mop"><span class="mord mathrm">softmax</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">ϵ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7387em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">⋆</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord mathnormal">ϵ</span><span class="mclose">)</span><span class="mord"><span class="delimsizing size1">)</span></span></span></span></span></span>
+          <span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">semantic</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">VTM</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord text"><span class="mord">match</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2702em;vertical-align:-0.35em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.6023em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">~</span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">)</span></span></span></span></span></span>
+          <span class="eq-cap">Log-domain unbalanced Sinkhorn, 90% of mass transported, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.2</span></span></span></span>. No trainable parameters.</span>
+        </div>
+        <ul class="facts">
+          <li>Matching accuracy, 10k WebVid pairs (vs. attention) <b>89.36% vs. 81.25%</b></li>
+          <li>Partial vs. full transport (m = 0.9 vs. 1.0) <b>87.54% vs. 86.87%</b></li>
+          <li>Extra parameters <b>none</b></li>
+        </ul>
+      </article>
+    </div>
+
+    <button class="figure-btn" type="button" id="fig-open" aria-label="Enlarge the PISCES framework figure">
+      <img src="static/images/method.jpg" alt="PISCES framework. Text and video encoders feed the Dual OT-aligned Rewards module: an OT map T* on the [CLS] embeddings gives the quality reward, and a Sinkhorn OT plan P* over the cross-attention map feeds a video-text matching classifier for the semantic reward. Gradients flow to the trainable denoiser by direct backpropagation or GRPO." loading="lazy" width="2400" height="1134">
+    </button>
+    <p class="fig-cap">The full framework. Purple dashed arrows show gradients for direct backpropagation; red dashed arrows show the GRPO path. Only the denoiser (LoRA) is trained. Click to enlarge.</p>
+    <dialog class="lightbox" id="lightbox">
+      <img src="static/images/method.jpg" alt="PISCES framework, enlarged." width="2400" height="1134">
+      <button class="btn small" type="button" id="fig-close">Close</button>
+    </dialog>
+  </div>
+</section>
+
+<!-- ============ ABLATIONS ============ -->
+<section class="block alt" id="ablations">
+  <div class="wrap">
+    <p class="kicker">Ablations</p>
+    <h2>Every piece of optimal transport earns its place</h2>
+
+    <div class="tabs" role="tablist" aria-label="Ablation studies">
+      <button role="tab" id="tab-ot" aria-controls="p-ot" aria-selected="true">OT components</button>
+      <button role="tab" id="tab-align" aria-controls="p-align" aria-selected="false" tabindex="-1">Alignment method</button>
+      <button role="tab" id="tab-pot" aria-controls="p-pot" aria-selected="false" tabindex="-1">Partial OT settings</button>
+      <button role="tab" id="tab-opt" aria-controls="p-opt" aria-selected="false" tabindex="-1">Backprop or GRPO</button>
+      <button role="tab" id="tab-cost" aria-controls="p-cost" aria-selected="false" tabindex="-1">Training cost</button>
+    </div>
+
+    <div role="tabpanel" id="p-ot" aria-labelledby="tab-ot" class="panel-grid">
+      <div class="table-scroll">
+        <table class="data">
+          <caption>Removing OT from either reward (VideoCrafter2, direct backpropagation)</caption>
+          <thead><tr><th scope="col">Variant</th><th scope="col">OT on quality</th><th scope="col">OT on semantic</th><th scope="col">Total</th><th scope="col">Quality</th><th scope="col">Semantic</th></tr></thead>
+          <tbody>
+            <tr class="ref"><td>Base model</td><td>–</td><td>–</td><td>80.44</td><td>82.20</td><td>73.42</td></tr>
+            <tr><td>Same rewards, no OT</td><td>no</td><td>no</td><td>81.92</td><td>83.44</td><td>75.82</td></tr>
+            <tr><td>OT on quality only</td><td>yes</td><td>no</td><td>82.21</td><td><span class="best">83.77</span></td><td>75.97</td></tr>
+            <tr><td>OT on semantic only</td><td>no</td><td>yes</td><td>81.70</td><td>82.87</td><td>76.99</td></tr>
+            <tr class="ours"><td>PISCES, both</td><td>yes</td><td>yes</td><td><span class="best">82.51</span></td><td>83.73</td><td><span class="best">77.63</span></td></tr>
+          </tbody>
+        </table>
       </div>
-    </section>
-
-    <section class="hero is-small results-section">
-      <div class="hero-body">
-        <div class="container">
-          <h2 class="title is-3 has-text-centered">Pre-trained HunyuanVideo</h2>
-          <p class="method-summary has-text-centered">The original generator before reward-based post-training, using 50 sampling steps.</p>
-          <div class="carousel results-carousel">
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pretrained_0.jpg"><source src="static/videos/results/pretrained_0.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 0.</strong> A close up view of a glass sphere that has a zen garden within it. There is a small dwarf in the sphere who is raking the zen garden and creating patterns in the sand.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pretrained_1.jpg"><source src="static/videos/results/pretrained_1.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 1.</strong> A flock of paper airplanes flutters through a dense jungle, weaving around trees as if they were migrating birds.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pretrained_2.jpg"><source src="static/videos/results/pretrained_2.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 2.</strong> A stylish woman walks down a Tokyo street filled with warm glowing neon and animated city signage. She wears a black leather jacket, a long red dress, and black boots, and carries a black purse. She wears sunglasses and red lipstick. She walks confidently and casually. The street is damp and reflective, creating a mirror effect of the colorful lights. Many pedestrians walk about.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pretrained_3.jpg"><source src="static/videos/results/pretrained_3.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 3.</strong> A superintelligent humanoid robot waking up. The robot has a sleek metallic body with futuristic design features. Its glowing red eyes are the focal point, emanating a sharp, intense light as it powers on. The scene is set in a dimly lit, high-tech laboratory filled with glowing control panels, robotic arms, and holographic screens. The setting emphasizes advanced technology and an atmosphere of mystery. The ambiance is eerie and dramatic, highlighting the moment of awakening and the robot's immense intelligence. Photorealistic style with a cinematic, dark sci-fi aesthetic. Aspect ratio: 16:9 --v 6.1</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pretrained_4.jpg"><source src="static/videos/results/pretrained_4.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 4.</strong> An extreme close-up of an gray-haired man with a beard in his 60s, he is deep in thought pondering the history of the universe as he sits at a cafe in Paris, his eyes focus on people offscreen as they walk as he sits mostly motionless, he is dressed in a wool coat suit coat with a button-down shirt, he wears a brown beret and glasses and has a very professorial appearance, and the end he offers a subtle closed-mouth smile as if he found the answer to the mystery of life, the lighting is very cinematic with the golden light and the Parisian streets and city in the background, depth of field, cinematic 35mm film.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pretrained_8.jpg"><source src="static/videos/results/pretrained_8.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 8.</strong> New York City submerged like Atlantis. Fish, whales, sea turtles and sharks swim through the streets of New York.</p>
-            </div>
-          </div>
-        </div>
+      <div class="prose">
+        <p>The rewards alone already help, but aligning them with OT adds most of the semantic gain: from 75.82 to 77.63. Each OT component lifts the score it targets, and together they give the best total.</p>
+        <p>The biggest per-dimension jump is in <em>multiple objects</em>, from 40.66 for the base model to 53.06 without OT and 66.51 with both OT components.</p>
       </div>
-    </section>
+    </div>
 
-    <section class="hero is-small is-light results-section">
-      <div class="hero-body">
-        <div class="container">
-          <h2 class="title is-3 has-text-centered"><span class="pisces-wordmark">PISCES</span></h2>
-          <p class="method-summary has-text-centered">Dual OT alignment + quality reward + semantic reward + LoRA, after 192 post-training steps and using 50 sampling steps.</p>
-          <div class="carousel results-carousel">
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pisces_0.jpg"><source src="static/videos/results/pisces_0.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 0.</strong> A close up view of a glass sphere that has a zen garden within it. There is a small dwarf in the sphere who is raking the zen garden and creating patterns in the sand.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pisces_1.jpg"><source src="static/videos/results/pisces_1.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 1.</strong> A flock of paper airplanes flutters through a dense jungle, weaving around trees as if they were migrating birds.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pisces_2.jpg"><source src="static/videos/results/pisces_2.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 2.</strong> A stylish woman walks down a Tokyo street filled with warm glowing neon and animated city signage. She wears a black leather jacket, a long red dress, and black boots, and carries a black purse. She wears sunglasses and red lipstick. She walks confidently and casually. The street is damp and reflective, creating a mirror effect of the colorful lights. Many pedestrians walk about.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pisces_3.jpg"><source src="static/videos/results/pisces_3.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 3.</strong> A superintelligent humanoid robot waking up. The robot has a sleek metallic body with futuristic design features. Its glowing red eyes are the focal point, emanating a sharp, intense light as it powers on. The scene is set in a dimly lit, high-tech laboratory filled with glowing control panels, robotic arms, and holographic screens. The setting emphasizes advanced technology and an atmosphere of mystery. The ambiance is eerie and dramatic, highlighting the moment of awakening and the robot's immense intelligence. Photorealistic style with a cinematic, dark sci-fi aesthetic. Aspect ratio: 16:9 --v 6.1</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pisces_4.jpg"><source src="static/videos/results/pisces_4.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 4.</strong> An extreme close-up of an gray-haired man with a beard in his 60s, he is deep in thought pondering the history of the universe as he sits at a cafe in Paris, his eyes focus on people offscreen as they walk as he sits mostly motionless, he is dressed in a wool coat suit coat with a button-down shirt, he wears a brown beret and glasses and has a very professorial appearance, and the end he offers a subtle closed-mouth smile as if he found the answer to the mystery of life, the lighting is very cinematic with the golden light and the Parisian streets and city in the background, depth of field, cinematic 35mm film.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pisces_8.jpg"><source src="static/videos/results/pisces_8.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 8.</strong> New York City submerged like Atlantis. Fish, whales, sea turtles and sharks swim through the streets of New York.</p>
-            </div>
-          </div>
-        </div>
+    <div role="tabpanel" id="p-align" aria-labelledby="tab-align" class="panel-grid" hidden>
+      <div class="table-scroll">
+        <table class="data">
+          <caption>How text is aligned to video before scoring (HunyuanVideo)</caption>
+          <thead><tr><th scope="col">Alignment</th><th scope="col">Mutual k-NN</th><th scope="col">Spearman</th><th scope="col">Quality</th><th scope="col">Semantic</th></tr></thead>
+          <tbody>
+            <tr><td>Contrastive (as pre-trained)</td><td>0.2135</td><td>–</td><td>85.57</td><td>77.00</td></tr>
+            <tr><td>Regression map, L2 loss</td><td>0.2318</td><td>0.4873</td><td>84.89</td><td>77.12</td></tr>
+            <tr><td>Regression map, KL loss</td><td>0.2284</td><td>0.4720</td><td>84.72</td><td>77.15</td></tr>
+            <tr class="ours"><td>Optimal transport (PISCES)</td><td><span class="best">0.2597</span></td><td><span class="best">0.9018</span></td><td><span class="best">86.73</span></td><td><span class="best">80.33</span></td></tr>
+          </tbody>
+        </table>
       </div>
-    </section>
-
-    <section class="hero is-small results-section">
-      <div class="hero-body">
-        <div class="container">
-          <h2 class="title is-3 has-text-centered"><span class="pisces-wordmark">PISCES</span> with Consistency Distillation</h2>
-          <p class="method-summary has-text-centered">Dual OT alignment + quality reward + semantic reward + consistency distillation, after 192 post-training steps and using only 25 sampling steps.</p>
-          <div class="carousel results-carousel">
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pisces_cd_0.jpg"><source src="static/videos/results/pisces_cd_0.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 0.</strong> A close up view of a glass sphere that has a zen garden within it. There is a small dwarf in the sphere who is raking the zen garden and creating patterns in the sand.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pisces_cd_1.jpg"><source src="static/videos/results/pisces_cd_1.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 1.</strong> A flock of paper airplanes flutters through a dense jungle, weaving around trees as if they were migrating birds.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pisces_cd_2.jpg"><source src="static/videos/results/pisces_cd_2.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 2.</strong> A stylish woman walks down a Tokyo street filled with warm glowing neon and animated city signage. She wears a black leather jacket, a long red dress, and black boots, and carries a black purse. She wears sunglasses and red lipstick. She walks confidently and casually. The street is damp and reflective, creating a mirror effect of the colorful lights. Many pedestrians walk about.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pisces_cd_3.jpg"><source src="static/videos/results/pisces_cd_3.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 3.</strong> A superintelligent humanoid robot waking up. The robot has a sleek metallic body with futuristic design features. Its glowing red eyes are the focal point, emanating a sharp, intense light as it powers on. The scene is set in a dimly lit, high-tech laboratory filled with glowing control panels, robotic arms, and holographic screens. The setting emphasizes advanced technology and an atmosphere of mystery. The ambiance is eerie and dramatic, highlighting the moment of awakening and the robot's immense intelligence. Photorealistic style with a cinematic, dark sci-fi aesthetic. Aspect ratio: 16:9 --v 6.1</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pisces_cd_4.jpg"><source src="static/videos/results/pisces_cd_4.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 4.</strong> An extreme close-up of an gray-haired man with a beard in his 60s, he is deep in thought pondering the history of the universe as he sits at a cafe in Paris, his eyes focus on people offscreen as they walk as he sits mostly motionless, he is dressed in a wool coat suit coat with a button-down shirt, he wears a brown beret and glasses and has a very professorial appearance, and the end he offers a subtle closed-mouth smile as if he found the answer to the mystery of life, the lighting is very cinematic with the golden light and the Parisian streets and city in the background, depth of field, cinematic 35mm film.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/pisces_cd_8.jpg"><source src="static/videos/results/pisces_cd_8.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 8.</strong> New York City submerged like Atlantis. Fish, whales, sea turtles and sharks swim through the streets of New York.</p>
-            </div>
-          </div>
-        </div>
+      <div class="prose">
+        <p>Any map that pulls text toward video helps cross-modal neighbourhoods a little. Only optimal transport also keeps the relationships between prompts intact (Spearman 0.90 against 0.49), and that is what turns into better generations.</p>
+        <p>Regression maps distort those relationships. In the paper’s edit test, they produce unstable outputs and artifacts, while OT-aligned rewards change only the attribute the prompt asks for.</p>
       </div>
-    </section>
+    </div>
 
-    <section class="hero is-small is-light results-section">
-      <div class="hero-body">
-        <div class="container">
-          <h2 class="title is-3 has-text-centered">PISCES without OT</h2>
-          <p class="method-summary has-text-centered">Quality reward + semantic reward + LoRA after 192 post-training steps and using 50 sampling steps, without distributional or token-level OT alignment.</p>
-          <div class="carousel results-carousel">
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/no_ot_0.jpg"><source src="static/videos/results/no_ot_0.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 0.</strong> A close up view of a glass sphere that has a zen garden within it. There is a small dwarf in the sphere who is raking the zen garden and creating patterns in the sand.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/no_ot_1.jpg"><source src="static/videos/results/no_ot_1.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 1.</strong> A flock of paper airplanes flutters through a dense jungle, weaving around trees as if they were migrating birds.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/no_ot_2.jpg"><source src="static/videos/results/no_ot_2.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 2.</strong> A stylish woman walks down a Tokyo street filled with warm glowing neon and animated city signage. She wears a black leather jacket, a long red dress, and black boots, and carries a black purse. She wears sunglasses and red lipstick. She walks confidently and casually. The street is damp and reflective, creating a mirror effect of the colorful lights. Many pedestrians walk about.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/no_ot_3.jpg"><source src="static/videos/results/no_ot_3.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 3.</strong> A superintelligent humanoid robot waking up. The robot has a sleek metallic body with futuristic design features. Its glowing red eyes are the focal point, emanating a sharp, intense light as it powers on. The scene is set in a dimly lit, high-tech laboratory filled with glowing control panels, robotic arms, and holographic screens. The setting emphasizes advanced technology and an atmosphere of mystery. The ambiance is eerie and dramatic, highlighting the moment of awakening and the robot's immense intelligence. Photorealistic style with a cinematic, dark sci-fi aesthetic. Aspect ratio: 16:9 --v 6.1</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/no_ot_4.jpg"><source src="static/videos/results/no_ot_4.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 4.</strong> An extreme close-up of an gray-haired man with a beard in his 60s, he is deep in thought pondering the history of the universe as he sits at a cafe in Paris, his eyes focus on people offscreen as they walk as he sits mostly motionless, he is dressed in a wool coat suit coat with a button-down shirt, he wears a brown beret and glasses and has a very professorial appearance, and the end he offers a subtle closed-mouth smile as if he found the answer to the mystery of life, the lighting is very cinematic with the golden light and the Parisian streets and city in the background, depth of field, cinematic 35mm film.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/no_ot_8.jpg"><source src="static/videos/results/no_ot_8.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 8.</strong> New York City submerged like Atlantis. Fish, whales, sea turtles and sharks swim through the streets of New York.</p>
-            </div>
-          </div>
-        </div>
+    <div role="tabpanel" id="p-pot" aria-labelledby="tab-pot" class="panel-grid" hidden>
+      <div>
+        <p class="chart-title" style="margin-top:0">Video–text matching accuracy on 10,000 WebVid10M pairs</p>
+        <p class="chart-sub">Dashed line: plain cross-attention, 81.25%.</p>
+        <div class="bars" id="pot-bars"></div>
       </div>
-    </section>
-
-    <section class="hero is-small results-section">
-      <div class="hero-body">
-        <div class="container">
-          <h2 class="title is-3 has-text-centered">T2V-Turbo</h2>
-          <p class="method-summary has-text-centered">Quality reward + LoRA after 192 post-training steps and using 50 sampling steps, without OT alignment or the fine-grained semantic reward.</p>
-          <div class="carousel results-carousel">
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/t2v_turbo_0.jpg"><source src="static/videos/results/t2v_turbo_0.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 0.</strong> A close up view of a glass sphere that has a zen garden within it. There is a small dwarf in the sphere who is raking the zen garden and creating patterns in the sand.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/t2v_turbo_1.jpg"><source src="static/videos/results/t2v_turbo_1.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 1.</strong> A flock of paper airplanes flutters through a dense jungle, weaving around trees as if they were migrating birds.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/t2v_turbo_2.jpg"><source src="static/videos/results/t2v_turbo_2.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 2.</strong> A stylish woman walks down a Tokyo street filled with warm glowing neon and animated city signage. She wears a black leather jacket, a long red dress, and black boots, and carries a black purse. She wears sunglasses and red lipstick. She walks confidently and casually. The street is damp and reflective, creating a mirror effect of the colorful lights. Many pedestrians walk about.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/t2v_turbo_3.jpg"><source src="static/videos/results/t2v_turbo_3.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 3.</strong> A superintelligent humanoid robot waking up. The robot has a sleek metallic body with futuristic design features. Its glowing red eyes are the focal point, emanating a sharp, intense light as it powers on. The scene is set in a dimly lit, high-tech laboratory filled with glowing control panels, robotic arms, and holographic screens. The setting emphasizes advanced technology and an atmosphere of mystery. The ambiance is eerie and dramatic, highlighting the moment of awakening and the robot's immense intelligence. Photorealistic style with a cinematic, dark sci-fi aesthetic. Aspect ratio: 16:9 --v 6.1</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/t2v_turbo_4.jpg"><source src="static/videos/results/t2v_turbo_4.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 4.</strong> An extreme close-up of an gray-haired man with a beard in his 60s, he is deep in thought pondering the history of the universe as he sits at a cafe in Paris, his eyes focus on people offscreen as they walk as he sits mostly motionless, he is dressed in a wool coat suit coat with a button-down shirt, he wears a brown beret and glasses and has a very professorial appearance, and the end he offers a subtle closed-mouth smile as if he found the answer to the mystery of life, the lighting is very cinematic with the golden light and the Parisian streets and city in the background, depth of field, cinematic 35mm film.</p>
-            </div>
-            <div class="item">
-              <video controls muted loop playsinline preload="metadata" poster="static/images/results/t2v_turbo_8.jpg"><source src="static/videos/results/t2v_turbo_8.mp4" type="video/mp4"></video>
-              <p class="prompt-caption"><strong>Prompt 8.</strong> New York City submerged like Atlantis. Fish, whales, sea turtles and sharks swim through the streets of New York.</p>
-            </div>
-          </div>
-        </div>
+      <div class="prose">
+        <p>Partial transport matters: moving all the mass forces every word onto some patch, while moving too little drops words entirely (at m = 0.5 the token “glasses” is lost). At m = 0.9, spatial and temporal costs each help, and together they give the best matching.</p>
+        <p>Results are stable across a sweep of the two cost weights (standard deviation 1.48%).</p>
       </div>
-    </section>
+    </div>
 
-    <section class="section" id="BibTeX">
-      <div class="container is-max-desktop content">
-        <div class="bibtex-header">
-          <h2 class="title">BibTeX</h2>
-          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-            <i class="fas fa-copy"></i>
-            <span class="copy-text">Copy</span>
-          </button>
-        </div>
-        <pre id="bibtex-code"><code>@inproceedings{le2026pisces,
+    <div role="tabpanel" id="p-opt" aria-labelledby="tab-opt" class="panel-grid" hidden>
+      <div class="table-scroll">
+        <table class="data">
+          <caption>The same rewards under two optimization paradigms</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">VC2 Total</th><th scope="col">VC2 Semantic</th><th scope="col">HV Total</th><th scope="col">HV Semantic</th></tr></thead>
+          <tbody>
+            <tr class="ref"><td>Base model</td><td>80.44</td><td>73.42</td><td>83.24</td><td>75.82</td></tr>
+            <tr><td>PISCES, direct backprop</td><td>82.51</td><td><span class="best">77.63</span></td><td>85.05</td><td>77.89</td></tr>
+            <tr class="ours"><td>PISCES, GRPO</td><td><span class="best">82.75</span></td><td>77.54</td><td><span class="best">85.45</span></td><td><span class="best">80.33</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>The rewards are not tied to one optimizer. Direct backpropagation is the cheaper recipe released in the code; GRPO goes further on HunyuanVideo semantics.</p>
+        <p>Building the rewards on ViCLIP instead of InternVideo2 gives nearly identical scores (85.33 vs. 85.45 HunyuanVideo Total), so the gains come from the alignment, not from one particular encoder.</p>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="p-cost" aria-labelledby="tab-cost" class="panel-grid" hidden>
+      <div class="table-scroll">
+        <table class="data">
+          <caption>Compute, as reported in the paper</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Cost</th></tr></thead>
+          <tbody>
+            <tr class="ours"><td>PISCES post-training (8×A100)</td><td>29.78 GPU-hours</td></tr>
+            <tr><td>T2V-Turbo-v2 training (8×A100)</td><td>26.52 GPU-hours</td></tr>
+            <tr><td>PISCES OT map, trained once (1×A100)</td><td>about 24 GPU-hours</td></tr>
+            <tr><td>VideoReward reward model alone (A800)</td><td>72 GPU-hours, plus human labels</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>PISCES costs about the same as the strongest annotation-free baseline, and needs no preference dataset at all. Post-training is short: roughly 192 to 256 optimizer steps with LoRA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CODE + CITE ============ -->
+<section class="block" id="cite">
+  <div class="wrap">
+    <p class="kicker">Use it</p>
+    <h2>Post-train HunyuanVideo in about 200 steps</h2>
+    <p class="lede">The code ships the OT map used in the paper, the online partial OT solver, and the direct-backpropagation recipe built on FastVideo.</p>
+<pre class="code" id="code-run"><button class="btn small ghost copy" type="button" data-copy="code-run">Copy</button><code><span class="c"># environment (Python 3.10, PyTorch 2.5, CUDA 12.4)</span>
+git clone https://github.com/roar-ai/pisces &amp;&amp; cd pisces
+uv sync --extra lint
+
+<span class="c"># full PISCES recipe: OT-aligned quality + semantic rewards, LoRA, consistency distillation</span>
+MAX_TRAIN_STEPS=192 bash scripts/distill/distill_hunyuan.sh</code></pre>
+
+    <div class="cite-grid" style="margin-top:3rem">
+      <div>
+        <h3>Cite PISCES</h3>
+<pre class="code" id="bibtex"><button class="btn small ghost copy" type="button" data-copy="bibtex">Copy</button><code>@inproceedings{le2026pisces,
   title     = {PISCES: Annotation-free Text-to-Video Post-Training via Optimal Transport-Aligned Rewards},
   author    = {Le, Minh-Quan and Mittal, Gaurav and Zhao, Cheng and Gu, David and Samaras, Dimitris and Chen, Mei},
   booktitle = {Forty-third International Conference on Machine Learning},
@@ -456,25 +464,23 @@
   url       = {https://openreview.net/forum?id=wSfc8mDEjM}
 }</code></pre>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              This page was built using the
-              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>,
-              adopted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
-              The page is licensed under
-              <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.
-            </p>
-          </div>
-        </div>
+      <div>
+        <h3>More from our team</h3>
+        <ul class="works">
+          <li><a href="https://cvlab-stonybrook.github.io/NewtonRewards/" target="_blank" rel="noopener"><b>NewtonRewards</b><span>Post-training Newton’s laws into video generators with verifiable rewards. 2025.</span></a></li>
+          <li><a href="https://roar-ai.github.io/hummingbird/" target="_blank" rel="noopener"><b>Hummingbird</b><span>High-fidelity image generation via multimodal context alignment. ICLR 2025.</span></a></li>
+        </ul>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PISCES, ICML 2026. Built on <a href="https://github.com/hao-ai-lab/FastVideo" target="_blank" rel="noopener">FastVideo</a> and <a href="https://github.com/OpenGVLab/InternVideo" target="_blank" rel="noopener">InternVideo2</a>.</span>
+    <span>Page content licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.</span>
+  </div>
+</footer>
 </body>
 </html>
