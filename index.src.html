@@ -166,7 +166,7 @@
   <div class="wrap">
     <p class="kicker">Results</p>
     <h2>Higher VBench scores than every reward post-training baseline</h2>
-    <p class="lede">On both a short-video model (VideoCrafter2) and a long-video model (HunyuanVideo), PISCES beats methods trained on human preference data, and annotation-free methods that score raw embeddings. The largest gains are in semantic alignment.</p>
+    <p class="lede">On both VideoCrafter2 (short videos) and HunyuanVideo (long videos), PISCES beats methods trained on human preference data and annotation-free methods that score raw embeddings, with the largest gains in semantic alignment.</p>
 
     <div class="results-grid">
       <div class="chart-card" id="chart-card">
@@ -221,7 +221,7 @@
   <div class="wrap">
     <p class="kicker">Videos</p>
     <h2>Same prompt, five post-training recipes</h2>
-    <p class="lede">HunyuanVideo at 720p on six MovieGenBench prompts. Drag the divider to compare any two recipes on the same clip, or show all five at once.</p>
+    <p class="lede">HunyuanVideo at 720p on six MovieGenBench prompts. Drag to compare any two recipes, or show all five.</p>
 
     <div class="cmp" id="cmp">
       <div class="prompt-picker" id="prompt-picker" role="group" aria-label="Prompt"></div>
@@ -260,7 +260,7 @@
 
     <div class="vs-pub">
       <h3>Against published baselines</h3>
-      <p class="prose">The same Tokyo prompt from HunyuanVideo, VideoReward-DPO (trained on human preference labels), T2V-Turbo-v2 (annotation-free, raw embeddings), and PISCES with GRPO and with direct backpropagation.</p>
+      <p>The same Tokyo prompt from HunyuanVideo, VideoReward-DPO (trained on human preference labels), T2V-Turbo-v2 (annotation-free, raw embeddings), and PISCES with GRPO and with direct backpropagation.</p>
       <div class="film-frame pub-film" style="aspect-ratio:1600/760">
         <video id="pub-film" muted loop playsinline preload="none" poster="static/images/baselines_tokyo_poster.jpg" aria-label="Five-way comparison on the Tokyo street prompt: HunyuanVideo, VideoReward-DPO, T2V-Turbo-v2, PISCES-GRPO and PISCES-direct.">
           <source src="static/videos/baselines_tokyo.mp4" type="video/mp4">
@@ -329,7 +329,7 @@
     <button class="figure-btn" type="button" id="fig-open" aria-label="Enlarge the PISCES framework figure">
       <img src="static/images/method.jpg" alt="PISCES framework. Text and video encoders feed the Dual OT-aligned Rewards module: an OT map T* on the [CLS] embeddings gives the quality reward, and a Sinkhorn OT plan P* over the cross-attention map feeds a video-text matching classifier for the semantic reward. Gradients flow to the trainable denoiser by direct backpropagation or GRPO." loading="lazy" width="2400" height="1134">
     </button>
-    <p class="fig-cap">The full framework. Purple dashed arrows show gradients for direct backpropagation; red dashed arrows show the GRPO path. Only the denoiser (LoRA) is trained. Click to enlarge.</p>
+    <p class="fig-cap">The full framework: purple dashes are direct-backprop gradients, red dashes the GRPO path; only the denoiser (LoRA) is trained.</p>
     <dialog class="lightbox" id="lightbox">
       <img src="static/images/method.jpg" alt="PISCES framework, enlarged." width="2400" height="1134">
       <button class="btn small" type="button" id="fig-close">Close</button>
@@ -445,7 +445,7 @@
   <div class="wrap">
     <p class="kicker">Use it</p>
     <h2>Post-train HunyuanVideo in about 200 steps</h2>
-    <p class="lede">The code ships the OT map used in the paper, the online partial OT solver, and the direct-backpropagation recipe built on FastVideo.</p>
+    <p class="lede">The code ships the paper’s OT map, the online partial OT solver, and the FastVideo direct-backprop recipe.</p>
 <pre class="code" id="code-run"><button class="btn small ghost copy" type="button" data-copy="code-run">Copy</button><code><span class="c"># environment (Python 3.10, PyTorch 2.5, CUDA 12.4)</span>
 git clone https://github.com/roar-ai/pisces &amp;&amp; cd pisces
 uv sync --extra lint
