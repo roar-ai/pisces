@@ -7,6 +7,11 @@
 [Project Page](https://roar-ai.github.io/pisces/) · **ICML 2026**
 </div>
 
+<p align="center">
+  <a href="https://roar-ai.github.io/pisces/"><img src="assets/pisces_method.gif" width="100%" alt="PISCES in 30 seconds: a prompt is generated, scored in a misaligned embedding space, aligned with an optimal transport map, matched token-to-patch with partial OT, and the rewards update the generator."></a>
+  <br><em>PISCES in 30 seconds. <a href="https://roar-ai.github.io/pisces/">Project page</a> · <a href="https://roar-ai.github.io/pisces/static/videos/method/pisces_method.mp4">full-resolution video</a></em>
+</p>
+
 PISCES is an annotation-free post-training method for text-to-video diffusion
 models. It aligns the text and video embedding spaces of InternVideo2 with two
 complementary rewards:
